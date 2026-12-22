@@ -97,7 +97,7 @@ fun GameScreen(table: Table, onBack: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBarMMD(
-                title = { TextMMD(text = title, maxLines = 1) },
+                title = { TextMMD(text = title, maxLines = 1, softWrap = false, modifier = Modifier.narrowToFit(from = 0f)) },
                 navigationIcon = { BarButton(Icons.Back, stringResource(R.string.cd_back), onBack) },
                 actions = {
                     TextMMD(
