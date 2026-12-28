@@ -197,7 +197,7 @@ private fun SettingsScreen(store: Store, onBack: () -> Unit, onAbout: () -> Unit
             item(key = "next") {
                 TextMMD(text = stringResource(R.string.settings_next_game), style = MaterialTheme.typography.labelSmall)
             }
-            item(key = "dark") {
+            if (DarkMode.ownSwitch(context)) item(key = "dark") {
                 SettingRow(
                     stringResource(R.string.settings_dark),
                     stringResource(if (DarkMode.on) R.string.settings_dark_on else R.string.settings_dark_off),
