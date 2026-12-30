@@ -1,98 +1,43 @@
+<img src="screenshots/icon-512.png" width="96" alt="">
+
 # Solitaire
 
-Klondike, FreeCell and Spider for the [Mudita Kompakt](https://mudita.com/products/kompakt/),
-played by tapping, with nothing that moves on its own. It will install on any
-device with Android 11 or later, Supernote's tablets among them.
+Klondike, FreeCell and Spider, played by tapping, with nothing that moves on its own. For the [Mudita Kompakt](https://mudita.com/products/kompakt/) and other E Ink devices with Android 11 or later.
 
-| | |
-|---|---|
-| ![Klondike under way](screenshots/1-klondike.png) | ![FreeCell under way](screenshots/2-freecell.png) |
-| ![Spider](screenshots/3-spider.png) | ![Settings, and games played](screenshots/4-settings.png) |
+| | | | |
+|---|---|---|---|
+| ![Klondike](screenshots/1-klondike.png) | ![FreeCell](screenshots/2-freecell.png) | ![Spider](screenshots/3-spider.png) | ![Settings and games played](screenshots/4-settings.png) |
 
-## Playing
+## Features
 
-- **Tap a card to move it.** It goes to the best place it can: its foundation when that is
-  safe, otherwise the first column from the left that takes it, then an empty column, then
-  (in FreeCell) a free cell. Tap it again where it landed and it goes to the next place it
-  could, and after the last one back where it started. A card with nowhere to go stays put.
-- **Tap a card in a column to move it and everything below it**, where the rules allow that
-  run to move together.
-- **Tap the stock to deal.** In Klondike, tapping the empty stock turns the waste over.
-- **Undo** goes back one move at a time, all the way to the deal.
-- **Finish** appears once every card is face up and the stock is used up, and only when the
-  game can really be played out from there. One tap puts every card home.
-- **New game** asks for a second tap while a game is under way, and forgets itself after four
-  seconds. A won game offers **Same deal** too.
-- The game in progress is written down after every move. Close the app, or restart the phone,
-  and it is where you left it. Each of the three games keeps its own.
+- **Tap to move:** a card goes to the best place; tap again to try the next.
+- **Undo:** one move at a time, all the way back to the deal.
+- **Finish:** one tap puts every card home once the game can be played out.
+- **Saved games:** each of the three games stays where you left it.
+- **Deals:** draw one or three in Klondike, numbered FreeCell deals, Spider in one, two or four suits.
+- **Easy to read:** suits are told apart in gray, and there is a dark mode.
+- **No pressure:** no timer and no score, only a count of moves.
 
-## The games
+Everything it does, in detail: [the guide](docs/GUIDE.md).
 
-- **Klondike.** Seven columns, one card or three turned from the stock at a time (a setting),
-  and as many passes through the stock as you like. Kings, and only kings, go to an empty
-  column. A card can come back down from its foundation.
-- **FreeCell.** Deals are Microsoft's, numbered 1 to 32000 and dealt from the same numbers,
-  so a deal number from anywhere else gives the same game here. **Deal #** plays one by
-  number, and the title shows the one on the table. A run moves at once when there is room
-  to move it card by card: (free cells + 1) × 2 for each empty column, half that into an
-  empty column.
-- **Spider.** Ten columns from two decks, in one, two or four suits (a setting). A run of one
-  suit moves together; a king-to-ace run of one suit comes off the table by itself. Every
-  column needs a card before the next deal from the stock, unless fewer cards than columns are
-  left on the table.
+## Install
 
-A setting changes the next new game, never the one under way. Settings also counts the games
-of each kind played and won. There is no timer and no score, only a count of moves.
+Download [solitaire.apk](https://github.com/wanderwildwood/solitaire/releases/latest/download/solitaire.apk) and open it on the phone. For updates, use [InkWell](https://github.com/kongeskog/inkwell) or [Obtainium](https://github.com/ImranR98/Obtainium).
 
-## On this screen
+## Privacy
 
-Cards are white with a black edge. Hearts and diamonds are drawn in outline and spades and
-clubs filled, so the two colors read apart in grays. A fanned column shows only each card's
-rank and suit; a long column closes up its face-down cards first and then its face-up ones,
-so it never runs off the bottom of the screen and nothing scrolls. There is no hint button.
-Dark mode is a switch in Settings, and the app also follows the phone's dark setting.
+No internet permission and no permissions to ask for. No account, no ads and no tracking. The full list is in the [privacy policy](PRIVACY.md).
 
 ## Building
 
 ```
-./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
-A release build needs a keystore at `signing/signing.keystore` with a matching
-`signing/signing.properties`. There is no fallback key in this repository: without one, a
-release build comes out unsigned rather than wrongly signed.
+Without a signing key of your own in `signing/`, the APK comes out unsigned.
 
-`./gradlew testDebugUnitTest` runs the rules' tests: the FreeCell deals against Microsoft's
-published deals 1 and 617, the run limits, undo, saving, finishing, and a game of each kind
-played to a win by taps alone.
+## Credits and license
 
-## Getting it, and keeping it
+FreeCell deals are numbered the same as Microsoft's. Icons are from [Material Symbols](https://fonts.google.com/icons) (Apache 2.0).
 
-Download <https://github.com/wanderwildwood/solitaire/releases/latest/download/solitaire.apk>
-and sideload it. That address always points at the newest release, and every release
-publishes a `.sha256` beside the APK if you would rather check than trust.
-
-For updates without doing this by hand, add this repository to
-[Obtainium](https://github.com/ImranR98/Obtainium):
-
-    https://github.com/wanderwildwood/solitaire
-
-Questions, ideas, or just saying hello: the wander the dev Discord, <https://discord.gg/UMW8yJg7dQ>
-
-## License
-
-GPL-3.0-only. See [LICENSE](LICENSE).
-
-Copyright (C) 2026 wander wildwood
-
-This program is free software: you can redistribute it and/or modify it under the terms of the
-GNU General Public License as published by the Free Software Foundation, version 3.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
-without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See
-the GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with this program. If
-not, see <https://www.gnu.org/licenses/>.
-
-Icons are from Material Symbols, Apache 2.0.
+[GPL-3.0-only](LICENSE). Questions and ideas: [Discord](https://discord.gg/UMW8yJg7dQ).
